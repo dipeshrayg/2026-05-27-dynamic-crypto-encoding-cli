@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dynamic Crypto Encoding CLI Tool: Explore innovative data transformations in cryptography.">
+    <title>Dynamic Crypto Encoding CLI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e2f;
+            color: #d6deeb;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        header {
+            padding: 20px;
+            background-color: #252539;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.2em;
+            color: #9da5b4;
+        }
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #2b2b3d;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        section {
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #82aaff;
+        }
+        .demo {
+            border: 2px solid #3e4451;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .controls {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .controls label {
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+        input[type="text"], select {
+            padding: 10px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+            background-color: #3e4451;
+            color: #d6deeb;
+            transition: background-color 0.3s;
+        }
+        input[type="text"]:hover, select:hover {
+            background-color: #4a4e5a;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            color: #fff;
+            background-color: #82aaff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #5e8eff;
+        }
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #1c1c2b;
+            border: 1px solid #3e4451;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .output pre {
+            margin: 0;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        a {
+            color: #82aaff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Dynamic Crypto Encoding CLI</h1>
+        <p>Explore innovative data transformations in cryptography</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>About</h2>
+            <p>The Dynamic Crypto Encoding CLI tool enables users to perform advanced cryptographic encoding operations. It utilizes innovative algorithms like DPLL with conflict-driven clause learning and entropy-based optimization to transform input data into secure and optimized outputs.</p>
+        </section>
+
+        <section>
+            <h2>Demo</h2>
+            <div class="demo">
+                <img src="demo.gif" alt="Animated demo of Dynamic Crypto Encoding CLI in action">
+            </div>
+        </section>
+
+        <section>
+            <h2>Try It Out</h2>
+            <div class="controls">
+                <label for="data-input">Enter Data to Encode:</label>
+                <input type="text" id="data-input" placeholder="Type your data here" accept="text/plain">
+
+                <label for="algorithm-select">Select Encoding Algorithm:</label>
+                <select id="algorithm-select">
+                    <option value="dpll">DPLL with clause learning</option>
+                    <option value="entropy">Entropy-based optimization</option>
+                </select>
+
+                <button id="encode-button">Encode</button>
+                <button id="reset-button">Reset</button>
+            </div>
+
+            <div class="output" id="output">
+                <h3>Encoded Output</h3>
+                <pre id="output-text">(Your encoded data will appear here)</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>Get Started</h2>
+            <p>Clone the repository and start using the tool:</p>
+            <pre><code>git clone https://github.com/your-repo/dynamic-crypto-encoding-cli.git
+cd dynamic-crypto-encoding-cli
+python3 main.py "your data here" -a dpll</code></pre>
+
+            <p>Refer to <a href="README.md">README.md</a> for detailed instructions.</p>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('encode-button').addEventListener('click', (event) => {
+            event.preventDefault(); // Prevent default form submission
+            const dataInput = document.getElementById('data-input').value;
+            const algorithmSelect = document.getElementById('algorithm-select').value;
+            const outputText = document.getElementById('output-text');
+
+            if (!dataInput) {
+                outputText.textContent = 'Error: Please enter data to encode.';
+                return;
+            }
+
+            // Perform AJAX call to backend for actual encoding
+            fetch(`http://localhost:5000/encode?data=${encodeURIComponent(dataInput)}&algorithm=${algorithmSelect}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Error: ' + response.statusText);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    outputText.textContent = data.encodedResult;
+                })
+                .catch(err => {
+                    outputText.textContent = 'Error: Unable to encode the data. ' + err.message;
+                });
+        });
+
+        document.getElementById('reset-button').addEventListener('click', () => {
+            document.getElementById('data-input').value = '';
+            document.getElementById('output-text').textContent = '(Your encoded data will appear here)';
+            document.getElementById('algorithm-select').selectedIndex = 0; // Reset algorithm selection to default
+        });
+
+        // Drag-and-drop functionality
+        const dataInput = document.getElementById('data-input');
+
+        dataInput.addEventListener('dragover', (event) => {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'copy';
+        });
+
+        dataInput.addEventListener('drop', (event) => {
+            event.preventDefault();
+            const files = event.dataTransfer.files;
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.type !== 'text/plain') {
+                    outputText.textContent = 'Error: Only plain text files are supported.';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    dataInput.value = e.target.result;
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        document.getElementById('data-input').addEventListener('input', () => {
+            const outputText = document.getElementById('output-text');
+            outputText.textContent = `(Your encoded data will appear here)`;
+        });
+
+        document.getElementById('algorithm-select').addEventListener('change', () => {
+            const algorithmSelect = document.getElementById('algorithm-select').value;
+            const outputText = document.getElementById('output-text');
+            outputText.textContent = `Selected Algorithm: ${algorithmSelect}`;
+        });
+    </script>
+</body>
+</html>

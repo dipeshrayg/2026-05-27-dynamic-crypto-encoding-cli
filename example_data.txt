@@ -1,0 +1,5 @@
+Sample Data 1: The quick brown fox jumps over the lazy dog.
+Sample Data 2: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+Sample Data 3: 1234567890
+Sample Data 4: !@#$%^&*()_+-=[]{}|;:,.<>?/~`
+Sample Data 5: Dynamic Crypto Encoding CLI Tool Test Data
